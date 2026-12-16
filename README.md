@@ -5,6 +5,6 @@
 | ファイル | 中身 |
 |---|---|
 | `pull_request_template.md` | PR の本文のひな形 |
-| `ISSUE_TEMPLATE/` | Issue のひな形（作業・自由に書く）。空の Issue は作れない |
+| `.github/ISSUE_TEMPLATE/` | Issue のひな形（作業・自由に書く）。空の Issue は作れない |
 | `.github/workflows/pr-check.yml` | PR のキー漏れ検査 |
 | `.betterleaks.toml` | キー漏れ検査の設定 |
