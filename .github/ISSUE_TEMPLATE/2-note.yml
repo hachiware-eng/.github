@@ -1,0 +1,10 @@
+name: 自由に書く
+description: 親 Issue・相談・メモなど（形を決めない）
+projects: ["hachiware-eng/7"]
+body:
+  - type: textarea
+    id: body
+    attributes:
+      label: 内容
+    validations:
+      required: true
