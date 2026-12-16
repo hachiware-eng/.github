@@ -1,0 +1,39 @@
+# PR のキー漏れ検査（betterleaks）。外部の action は使わず、固定したイメージをネットワークなしのコンテナで動かす。
+# ジョブ名は Ruleset の必須チェックの名前なので変えない。
+name: PR check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  betterleaks:
+    name: キー漏れ検査（betterleaks・無料）
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: PR の範囲と作業ツリーを検査する
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          IMAGE: ghcr.io/betterleaks/betterleaks@sha256:8b9d12db5e11ca798029da44923503de5d8cfff6992cffaaa6722fbeb9fc7797
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init -q repo
+          cd repo
+          git fetch -q --no-tags "$REPO_URL" "$BASE_SHA" "$HEAD_SHA"
+          git checkout -q --detach "$HEAD_SHA"
+          scan() {
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+              --user "$(id -u):$(id -g)" -e HOME=/tmp --tmpfs /tmp \
+              -v "$PWD:/repo:ro" -v "$PWD/.betterleaks.toml:/config.toml:ro" \
+              "$IMAGE" "$@" --no-banner --redact -c /config.toml
+          }
+          scan git /repo --log-opts="${BASE_SHA}..${HEAD_SHA}"
+          scan dir /repo -v

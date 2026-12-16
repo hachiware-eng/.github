@@ -1,0 +1,22 @@
+title = "secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "anthropic-api-key"
+description = "Anthropic API key"
+regex = '''sk-ant-[A-Za-z0-9_\-]{20,}'''
+keywords = ["sk-ant-"]
+
+[[rules]]
+id = "cloudflare-tunnel-token"
+description = "Cloudflare Tunnel token"
+regex = '''eyJhIjoi[A-Za-z0-9+/=_\-]{40,}'''
+keywords = ["eyJhIjoi"]
+
+[[rules]]
+id = "google-api-key-aizasy"
+description = "Google API key"
+regex = '''AIza[0-9A-Za-z_\-]{35}'''
+keywords = ["AIza"]

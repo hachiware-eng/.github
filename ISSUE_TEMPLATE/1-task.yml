@@ -1,0 +1,25 @@
+name: 作業
+description: 作業の Issue（目的・範囲外・変更の内容・受け入れ条件）
+projects: ["hachiware-eng/7"]
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 目的
+      description: なぜ、これをするか
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: 範囲外
+      description: この Issue ではしないこと
+  - type: textarea
+    id: changes
+    attributes:
+      label: 変更の内容
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件
+      description: コマンドと、期待する結果
