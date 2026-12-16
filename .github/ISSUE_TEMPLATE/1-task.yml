@@ -1,4 +1,4 @@
-name: 作業
+name: 作業の Issue
 description: 作業の Issue（目的・範囲外・変更の内容・受け入れ条件）
 projects: ["hachiware-eng/7"]
 body:
